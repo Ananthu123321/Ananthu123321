@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get Well Soon 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sacramento&family=Roboto:wght@400;700&display=swap');
+
+    body, html {
+      margin: 0; padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f7d8e1, #fad2e1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: #620061;
+      text-align: center;
+      user-select: none;
+    }
+
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 3.5rem;
+      margin-bottom: 0.2em;
+      text-shadow: 1px 1px 6px #e3b4cf;
+    }
+
+    #message {
+      font-size: 1.4rem;
+      margin: 1em 0 2em;
+      min-height: 2em;
+      font-weight: 600;
+      color: #4a004e;
+    }
+
+    button {
+      background: #e765a4;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 1.3rem;
+      padding: 0.7em 2em;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(231, 101, 164, 0.5);
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background: #d74d8a;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      clip-path: polygon(
+        50% 0%, 61% 8%, 68% 15%, 75% 23%, 80% 30%, 85% 38%, 
+        87% 45%, 87% 55%, 85% 65%, 82% 72%, 77% 80%, 70% 85%, 
+        60% 90%, 50% 95%, 40% 90%, 30% 85%, 23% 80%, 18% 72%, 
+        15% 65%, 13% 55%, 13% 45%, 15% 38%, 20% 30%, 25% 23%, 
+        32% 15%, 39% 8%
+      );
+      opacity: 0.7;
+      animation-name: floatUp;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-110vh) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌸 Get Well Soon, Dear Friend! 🌸</h1>
+  <div id="message"></div>
+  <button id="smileBtn">Tap for a Smile 😊</button>
+
+  <script>
+    const messages = [
+      "💖 You’re stronger than you think!",
+      "🌈 Brighter days are coming!",
+      "🐱 A cute kitten says: ‘Stay pawsitive!’",
+      "🌸 Take it easy. You deserve rest!",
+      "😄 You make the world brighter!",
+      "☕ Sending cozy vibes your way!"
+    ];
+
+    const messageEl = document.getElementById('message');
+    const btn = document.getElementById('smileBtn');
+
+    btn.addEventListener('click', () => {
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      messageEl.textContent = randomMsg;
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+
+      // Random horizontal position
+      heart.style.left = Math.random() * 100 + 'vw';
+
+      // Random animation duration and delay
+      heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+      heart.style.animationDelay = Math.random() * 5 + 's';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    // Create hearts every 400 ms
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
